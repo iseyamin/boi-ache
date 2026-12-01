@@ -2,7 +2,9 @@ import { createBrowserRouter } from "react-router";
 import Root from '../pages/Root/Root';
 import ErrorPage from '../pages/ErrorPage/ErrorPage';
 import Home from '../pages/Home/Home';
-import Books from '../pages/Books/Books';
+import About from "../pages/About/About";
+import Books from "../pages/Books/Books";
+import BookDetails from "../pages/BookDetails/BookDetails";
 
 export const router = createBrowserRouter([
   {
@@ -10,8 +12,10 @@ export const router = createBrowserRouter([
     Component: Root,
     errorElement: <ErrorPage />,
     children: [
-      { index: true, loader:()=> fetch('booksData.json'), Component: Home },
-      { path: "books", Component: Books },
+      { index: true, path:'/', loader:()=> fetch('booksData.json'), Component: Home },
+      {path: 'books', Component: Books},
+      {path:'about', Component: About},
+      {path: '/bookdetails/:id', Component:BookDetails}
     ],
   },
 ]);

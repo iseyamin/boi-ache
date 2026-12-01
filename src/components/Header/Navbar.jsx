@@ -1,10 +1,13 @@
 import React from 'react';
+import { Link } from 'react-router';
 
 const Navbar = () => {
-    const Link=(
-        <li>item 1</li>,
-        <li>item 2</li>
-    )
+    const Links=<>
+    <Link to={'/'}><li className='m-2'>Home</li></Link>
+    <Link to={'about'}><li className='m-2'>About</li></Link>
+    <Link><li className='m-2'>Listed Books</li ></Link>
+    <Link><li className='m-2'>Pages to Read</li></Link>
+    </>
     return (
        <div className="navbar bg-base-100 shadow-sm">
   <div className="navbar-start">
@@ -15,9 +18,9 @@ const Navbar = () => {
       <ul
         tabIndex={-1}
         className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-        <li><a>Home</a></li>
-        <li><a>Listed Books</a></li>
-        <li><a>Pages to Read</a></li>
+        {
+          Links
+        }
         
       </ul>
     </div>
@@ -25,9 +28,7 @@ const Navbar = () => {
   </div>
   <div className="navbar-center hidden lg:flex">
     <ul className="menu menu-horizontal px-1">
-      <li><a>Home</a></li>
-        <li><a>Listed Books</a></li>
-        <li><a>Pages to Read</a></li>
+      {Links}
     </ul>
   </div>
   <div className="navbar-end">
