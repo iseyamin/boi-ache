@@ -16,7 +16,8 @@ const Books = ({booksData}) => {
     return (
         <div>
             <h3 className='text-center'>All Books</h3>
-            <div className='grid grid-cols-2 md:grid-cols-3 gap-10'>
+            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 justify-self-center gap-10 
+             '>
                 <Suspense fallback='Books are loading'>
                {
                 booksData.map(book=><Book key={book.bookId} book={book}></Book>)

@@ -15,7 +15,9 @@ export const router = createBrowserRouter([
       { index: true, path:'/', loader:()=> fetch('booksData.json'), Component: Home },
       {path: 'books', Component: Books},
       {path:'about', Component: About},
-      {path: '/bookdetails/:id', Component:BookDetails}
+      {path: '/bookdetails/:id',
+        loader:()=> fetch('booksData.json'),
+         Component:BookDetails}
     ],
   },
 ]);
