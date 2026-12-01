@@ -10,7 +10,7 @@ export const router = createBrowserRouter([
     Component: Root,
     errorElement: <ErrorPage />,
     children: [
-      { index: true, Component: Home },
+      { index: true, loader:()=> fetch('booksData.json'), Component: Home },
       { path: "books", Component: Books },
     ],
   },
