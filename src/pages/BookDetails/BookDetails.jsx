@@ -1,5 +1,6 @@
 import React from 'react';
 import { useLoaderData, useParams } from 'react-router';
+import { addkor } from '../../utilities/utility';
 
 const BookDetails = () => {
     const {id} = useParams();
@@ -9,6 +10,11 @@ const BookDetails = () => {
     const book= data.find(i=>i.bookId===bookid);
     //console.log(book)
     const{bookId, bookName, author, image, review, category, rating, tags, yearOfPublishing, publisher, totalPages}=book;
+    
+    const wishHandle=()=>{
+        addkor(bookid);
+    }
+    
     return (
         <div className='border m-10'>
             <div className="hero bg-base-200 min-h-screen">
@@ -52,7 +58,7 @@ const BookDetails = () => {
       </div>
       <div className="btns flex gap-10">
         <button className="btn btn-soft">Read</button>
-        <button className="btn btn-info shadow-none">Wishlist</button>
+        <button className="btn btn-info shadow-none" onClick={wishHandle}>Wishlist</button>
       </div>
     </div>
   </div>
