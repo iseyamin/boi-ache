@@ -35,5 +35,6 @@ const addToLocal = (id) => {
 };
 
 export {
-    addToLocal as addkor
+    addToLocal as addkor,
+    catchLocal as dhor
 };

@@ -5,6 +5,7 @@ import Home from '../pages/Home/Home';
 import About from "../pages/About/About";
 import Books from "../pages/Books/Books";
 import BookDetails from "../pages/BookDetails/BookDetails";
+import RWlist from "../pages/RWlist/RWlist";
 
 export const router = createBrowserRouter([
   {
@@ -17,7 +18,11 @@ export const router = createBrowserRouter([
       {path:'about', Component: About},
       {path: '/bookdetails/:id',
         loader:()=> fetch('/booksData.json'),
-         Component:BookDetails}
+         Component:BookDetails},
+      {path: '/rwList',
+        loader:()=> fetch('/booksData.json'),
+        Component: RWlist
+      }
     ],
   },
 ]);
