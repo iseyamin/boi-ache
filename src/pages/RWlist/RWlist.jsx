@@ -18,9 +18,33 @@ const RWlist = () => {
          
     },[datas])
     console.log(books)
+
+    const[sort, setSort]=useState("");
+    const handleSort=(type)=>{
+      setSort(type);
+      if(type === 'pages'){
+        const sortedByPages=[...books].sort((a,b)=>a.totalPages - b.totalPages);
+        setBooks(sortedByPages);
+      }
+      if(type === 'review'){
+         const sortedByRatings=[...books].sort((a,b)=>b.rating - a.rating);
+         setBooks(sortedByRatings)
+      }
+    }
     
     return (
         <div>
+          {/* dropdown */}
+        <div className='flex justify-center'>
+           <div className="dropdown dropdown-bottom dropdown-center ">
+  <div tabIndex={0} role="button" className="btn m-1 bg-green-400 rounded-4xl">Sort by: {sort} ⬇️</div>
+  <ul tabIndex={-1} className="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
+    <li><a onClick={()=>handleSort('pages')}>Pages</a></li>
+    <li><a onClick={()=>handleSort('review')}>Review</a></li>
+  </ul>
+</div>
+        </div>
+
            <Tabs>
     <TabList>
       <Tab>Read List</Tab>
