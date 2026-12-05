@@ -4,6 +4,7 @@ import { bairkor, dhor } from '../../utilities/utility';
 import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
 import 'react-tabs/style/react-tabs.css';
 import RWitem from '../RWitem/RWitem';
+import Swal from 'sweetalert2'
 
 const RWlist = () => {
     const datas= useLoaderData();
@@ -21,7 +22,14 @@ const RWlist = () => {
     const handleRemove=(bookId)=>{
       bairkor(bookId);
       const filtered= books.filter(b=>b.bookId !== bookId);
-      setBooks(filtered)
+      setBooks(filtered);
+
+       Swal.fire({
+  title: 'Done',
+  text: 'removed successfully',
+  icon: 'error',
+  confirmButtonText: 'Cool'
+})
     }
     console.log(books)
 

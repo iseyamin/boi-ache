@@ -2,6 +2,7 @@ import React from 'react';
 import { useLoaderData, useParams } from 'react-router';
 import { addkor } from '../../utilities/utility';
 
+
 const BookDetails = () => {
     const {id} = useParams();
     const bookid= parseInt(id)
@@ -13,6 +14,7 @@ const BookDetails = () => {
     
     const wishHandle=()=>{
         addkor(bookid);
+       
     }
     
     return (
