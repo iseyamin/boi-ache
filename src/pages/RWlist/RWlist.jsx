@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useLoaderData } from 'react-router';
-import { dhor } from '../../utilities/utility';
+import { bairkor, dhor } from '../../utilities/utility';
 import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
 import 'react-tabs/style/react-tabs.css';
 import RWitem from '../RWitem/RWitem';
@@ -17,6 +17,12 @@ const RWlist = () => {
             setBooks(filteredd)
          
     },[datas])
+
+    const handleRemove=(bookId)=>{
+      bairkor(bookId);
+      const filtered= books.filter(b=>b.bookId !== bookId);
+      setBooks(filtered)
+    }
     console.log(books)
 
     const[sort, setSort]=useState("");
@@ -57,7 +63,7 @@ const RWlist = () => {
     <TabPanel>
       <div>
         {
-            books.map(book=><RWitem key={book.bookId} book={book}></RWitem>)
+            books.map(book=><RWitem key={book.bookId} book={book} handleRemove={handleRemove}></RWitem>)
         }
       </div>
     </TabPanel>

@@ -34,7 +34,14 @@ const addToLocal = (id) => {
     }
 };
 
+const removeLocal=(id)=>{
+    const previous = catchLocal();
+    const removed= previous.filter(p=> p!== id);
+    localStorage.setItem('wish', JSON.stringify(removed));
+}
+
 export {
     addToLocal as addkor,
-    catchLocal as dhor
+    catchLocal as dhor,
+    removeLocal as bairkor
 };
