@@ -1,7 +1,7 @@
 import React from 'react';
 import { useLoaderData, useParams } from 'react-router';
 import { addkor } from '../../utilities/utility';
-
+import { ToastContainer, toast } from 'react-toastify';
 
 const BookDetails = () => {
     const {id} = useParams();
@@ -14,7 +14,7 @@ const BookDetails = () => {
     
     const wishHandle=()=>{
         addkor(bookid);
-       
+       toast("Added to Wishlist!")
     }
     
     return (
@@ -61,6 +61,7 @@ const BookDetails = () => {
       <div className="btns flex gap-10">
         <button className="btn btn-soft">Read</button>
         <button className="btn btn-info shadow-none" onClick={wishHandle}>Wishlist</button>
+        <ToastContainer />
       </div>
     </div>
   </div>
