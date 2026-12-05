@@ -19,7 +19,7 @@ const BookDetails = () => {
     
     return (
         <div className='border m-10'>
-            <div className="hero bg-base-200 min-h-screen">
+            <div className=" bg-base-200 min-h-screen">
   <div className="hero-content flex-col lg:flex-row">
     <img 
       alt="Tailwind CSS hero component"
