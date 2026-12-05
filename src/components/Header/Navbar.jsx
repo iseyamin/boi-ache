@@ -1,12 +1,13 @@
 import React from 'react';
-import { Link } from 'react-router';
+import { Link, NavLink } from 'react-router';
+import './navbar.css'
 
 const Navbar = () => {
     const Links=<>
-    <Link to={'/'}><li className='m-2'>Home</li></Link>
-    <Link to={'about'}><li className='m-2'>About</li></Link>
-    <Link to={'/rwList'}><li className='m-2'>Listed Books</li ></Link>
-    <Link><li className='m-2'>Pages to Read</li></Link>
+    <NavLink to={'/'}><li className='m-2'>Home</li></NavLink>
+    <NavLink to={'about'}><li className='m-2'>About</li></NavLink>
+    <NavLink to={'/rwList'}><li className='m-2'>Listed Books</li ></NavLink>
+    {/* <NavLink><li className='m-2'>Pages to Read</li></NavLink> */}
     </>
     return (
        <div className="navbar bg-base-100 shadow-sm">
