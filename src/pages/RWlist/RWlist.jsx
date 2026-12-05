@@ -61,19 +61,20 @@ const RWlist = () => {
 
            <Tabs>
     <TabList>
-      <Tab>Read List</Tab>
       <Tab>Wish List</Tab>
+      <Tab>Read List</Tab>
     </TabList>
 
-    <TabPanel>
-      <h2>Coming</h2>
-    </TabPanel>
     <TabPanel>
       <div>
         {
             books.map(book=><RWitem key={book.bookId} book={book} handleRemove={handleRemove}></RWitem>)
         }
       </div>
+      
+    </TabPanel>
+    <TabPanel>
+      <h2>Coming</h2>
     </TabPanel>
   </Tabs>
         </div>
