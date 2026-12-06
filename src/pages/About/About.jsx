@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router';
 import { FaBookOpen, FaHeart, FaSortAmountDown, FaSearch } from 'react-icons/fa';
 import { Helmet } from 'react-helmet-async';
+import { APIProvider, Map } from '@vis.gl/react-google-maps';
 
 const features = [
     {
@@ -38,7 +39,8 @@ const tech = ['React', 'React Router', 'Tailwind CSS', 'daisyUI', 'React Tabs', 
 const About = () => {
     return (
         
-        <div className="px-6 md:px-16 py-12 space-y-16">
+       <div>
+         <div className="px-6 md:px-16 py-12 space-y-16">
             <Helmet>
             <title>Boi-ache | About</title>
         </Helmet>
@@ -100,6 +102,19 @@ const About = () => {
                 </Link>
             </section>
         </div>
+        
+           <Map
+      style={{width: '50vw', height: '50vh'}}
+      defaultCenter={{lat: 23.876, lng: 90.380}}
+      defaultZoom={15}
+      gestureHandling='greedy'
+      disableDefaultUI
+    />
+       
+       </div>
+    
+
+
     );
 };
 
