@@ -5,6 +5,7 @@ import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
 import 'react-tabs/style/react-tabs.css';
 import RWitem from '../RWitem/RWitem';
 import Swal from 'sweetalert2'
+import { Helmet } from 'react-helmet-async';
 
 const RWlist = () => {
     const datas= useLoaderData();
@@ -48,6 +49,9 @@ const RWlist = () => {
     
     return (
         <div>
+          <Helmet>
+            <title>Boi-ache | Listed items</title>
+          </Helmet>
           {/* dropdown */}
         <div className='flex justify-center'>
            <div className="dropdown dropdown-bottom dropdown-center ">

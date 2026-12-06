@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router';
 import { FaBookOpen, FaHeart, FaSortAmountDown, FaSearch } from 'react-icons/fa';
+import { Helmet } from 'react-helmet-async';
 
 const features = [
     {
@@ -36,7 +37,11 @@ const tech = ['React', 'React Router', 'Tailwind CSS', 'daisyUI', 'React Tabs', 
 
 const About = () => {
     return (
+        
         <div className="px-6 md:px-16 py-12 space-y-16">
+            <Helmet>
+            <title>Boi-ache | About</title>
+        </Helmet>
             {/* Hero */}
             <section className="text-center max-w-3xl mx-auto">
                 <h1 className="text-3xl md:text-5xl font-bold mb-4">

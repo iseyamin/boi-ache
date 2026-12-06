@@ -2,6 +2,7 @@ import React from 'react';
 import { useLoaderData, useParams } from 'react-router';
 import { addkor } from '../../utilities/utility';
 import { ToastContainer, toast } from 'react-toastify';
+import { Helmet } from 'react-helmet-async';
 
 const BookDetails = () => {
     const {id} = useParams();
@@ -19,6 +20,9 @@ const BookDetails = () => {
     
     return (
         <div className='border m-10'>
+          <Helmet>
+             <title>Boi-ache | {bookName}</title>
+          </Helmet>
             <div className=" bg-base-200 min-h-screen">
   <div className="hero-content flex-col lg:flex-row">
     <img 
